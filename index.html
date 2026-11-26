@@ -72,8 +72,8 @@
               <a class="button button-default" href="https://form.degs.chat/games" role="button"><span class="icon icon--emoji" aria-hidden="true">🎲</span>Join My Table</a>
 
               <!-- Discord -->
-              <!-- Discord has no add-friend link: tapping copies the username to paste into Add Friend -->
-              <a class="button button-discord" href="#discord" role="button" data-copy="diegeiros" aria-label="Discord username diegeiros, tap to copy"><span class="icon icon--tint" aria-hidden="true" style="--icon-src:url('../images/icons/discord.svg');--icon-tint:#FE54FF"></span><span class="copy-label">Discord · <span class="handle">diegeiros</span></span></a>
+              <!-- Opens the Discord profile (has Add Friend when signed in); also copies the username as a backup -->
+              <a class="button button-discord" href="https://discord.com/users/307338570182426636" target="_blank" rel="noopener" role="button" data-copy="diegeiros" aria-label="Discord: diegeiros, opens profile"><span class="icon icon--tint" aria-hidden="true" style="--icon-src:url('../images/icons/discord.svg');--icon-tint:#FE54FF"></span><span class="copy-label">Discord · <span class="handle">diegeiros</span></span></a>
 
               <!-- Demonparty -->
               <a class="button button-default" href="https://degs.skin" target="_blank" rel="noopener" role="button"><span class="icon icon--emoji" aria-hidden="true">🎉</span>Demonparty</a>
@@ -119,11 +119,10 @@
     .handle { font-family: "Open Sans", system-ui, sans-serif; letter-spacing: 0; text-transform: none; }
   </style>
   <script>
-    // Copy-to-clipboard buttons (Discord): show the result in place for a moment
+    // Buttons with data-copy also copy their text (Discord username) and say so for a moment
     document.querySelectorAll("[data-copy]").forEach(function (btn) {
       var label = btn.querySelector(".copy-label"), original = label.innerHTML;
-      btn.addEventListener("click", function (e) {
-        e.preventDefault();
+      btn.addEventListener("click", function () {
         var text = btn.getAttribute("data-copy");
         var done = function () {
           label.textContent = "Copied!";
