@@ -72,7 +72,8 @@
               <a class="button button-default" href="https://form.degs.chat/games" role="button"><span class="icon icon--emoji" aria-hidden="true">🎲</span>Join My Table</a>
 
               <!-- Discord -->
-              <a class="button button-discord" href="https://discord.com/users/diegeiros" target="_blank" rel="noopener" role="button"><span class="icon icon--tint" aria-hidden="true" style="--icon-src:url('../images/icons/discord.svg');--icon-tint:#FE54FF"></span>Discord</a>
+              <!-- Discord has no add-friend link: tapping copies the username to paste into Add Friend -->
+              <a class="button button-discord" href="#discord" role="button" data-copy="diegeiros" aria-label="Discord username diegeiros, tap to copy"><span class="icon icon--tint" aria-hidden="true" style="--icon-src:url('../images/icons/discord.svg');--icon-tint:#FE54FF"></span><span class="copy-label">Discord · <span class="handle">diegeiros</span></span></a>
 
               <!-- Demonparty -->
               <a class="button button-default" href="https://degs.skin" target="_blank" rel="noopener" role="button"><span class="icon icon--emoji" aria-hidden="true">🎉</span>Demonparty</a>
@@ -113,6 +114,30 @@
 
     </div>
   </div>
+
+  <style>
+    .handle { font-family: "Open Sans", system-ui, sans-serif; letter-spacing: 0; text-transform: none; }
+  </style>
+  <script>
+    // Copy-to-clipboard buttons (Discord): show the result in place for a moment
+    document.querySelectorAll("[data-copy]").forEach(function (btn) {
+      var label = btn.querySelector(".copy-label"), original = label.innerHTML;
+      btn.addEventListener("click", function (e) {
+        e.preventDefault();
+        var text = btn.getAttribute("data-copy");
+        var done = function () {
+          label.textContent = "Copied!";
+          setTimeout(function () { label.innerHTML = original; }, 2200);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () { label.innerHTML = "Discord username: <span class=handle>" + text + "</span>"; });
+        } else {
+          var t = document.createElement("textarea"); t.value = text; document.body.appendChild(t); t.select();
+          try { document.execCommand("copy"); done(); } catch (err) {} document.body.removeChild(t);
+        }
+      });
+    });
+  </script>
 
 </body>
 
